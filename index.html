@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VØRN — Premium Minimalist Apparel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(120deg, #C41E3A, #DC143C, #FF0000, #E30613, #C41E3A, #D70039, #E63946);
+            background-size: 600% 600%;
+            animation: gradientRoll 8s ease infinite;
+            color: #FFFFFF;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientRoll {
+            0%   { background-position: 0% 50%; }
+            25%  { background-position: 50% 0%; }
+            50%  { background-position: 100% 50%; }
+            75%  { background-position: 50% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-2px, -2px) rotate(0.5deg); }
+            20% { transform: translate(2px, 2px) rotate(-0.5deg); }
+            30% { transform: translate(-2px, 2px) rotate(0.5deg); }
+            40% { transform: translate(2px, -2px) rotate(-0.5deg); }
+            50% { transform: translate(1px, 1px) rotate(0.5deg); }
+            60% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+            70% { transform: translate(1px, -1px) rotate(0.5deg); }
+            80% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+            90% { transform: translate(1px, 1px) rotate(0.5deg); }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.8rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFFFFF;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.85);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .icon-btn:hover {
+            color: #FFFFFF;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10rem 4rem 4rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            text-shadow: 0 4px 40px rgba(0,0,0,0.35);
+            margin-bottom: 1rem;
+            animation: fadeUp 0.9s ease 0.2s both;
+        }
+
+        .hero-sub {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: rgba(255,255,255,0.88);
+            margin-bottom: 2rem;
+            animation: fadeUp 0.9s ease 0.3s both;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.82);
+            max-width: 700px;
+            margin: 0 auto 3.5rem;
+            line-height: 1.85;
+            font-weight: 300;
+            animation: fadeUp 0.9s ease 0.4s both;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+            letter-spacing: 0.3px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 0;
+        }
+
+        .btn-primary {
+            background: rgba(255,255,255,0.95);
+            color: #C41E3A;
+        }
+
+        .btn-primary:hover {
+            background: #FFFFFF;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        /* SECTION */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 4rem;
+        }
+
+        .section-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: #FFFFFF;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.25);
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-desc {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* CATEGORIES GRID */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            background: rgba(255,255,255,0.12);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .category-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.08);
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+
+        /* PRODUCTS GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            background: rgba(255,255,255,0.12);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: rgba(255,255,255,0.08);
+            border-radius: 2px;
+            margin-bottom: 1.2rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.55);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+
+        .product-price {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .add-btn {
+            padding: 0.8rem 1.2rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #FFFFFF;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.3s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .add-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        /* FEATURES */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 4rem;
+            background: rgba(0,0,0,0.15);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-section a {
+            display: block;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.55);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.2rem 1.5rem;
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .categories-grid,
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">VØRN</a>
+        <ul class="nav-links">
+            <li><a href="#categories">Product</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button class="icon-btn">🔍</button>
+            <button class="icon-btn">👤</button>
+            <button class="icon-btn">🛒</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>VØRN</h1>
+        <div class="hero-sub">Timeless Wardrobe.<br>Everyday Power.</div>
+        <p class="hero-desc">Carefully curated premium apparel designed for those who understand quality. Every piece engineered for timeless style and everyday versatility.</p>
+        <div style="display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="document.getElementById('categories').scrollIntoView()">Shop Now</button>
+            <button class="btn btn-secondary">Explore</button>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section reveal" id="categories">
+        <span class="section-subtitle">Everyday Essentials</span>
+        <h2 class="section-title">Explore our collections — from crisp polos and refined shirts to versatile jackets and relaxed-fit trousers.</h2>
+
+        <div class="categories-grid">
+            <a href="#" class="category-card">
+                <div class="category-image"></div>
+                <div class="category-name">Polos</div>
+            </a>
+            <a href="#" class="category-card">
+                <div class="category-image"></div>
+                <div class="category-name">Shirts</div>
+            </a>
+            <a href="#" class="category-card">
+                <div class="category-image"></div>
+                <div class="category-name">Tees</div>
+            </a>
+            <a href="#" class="category-card">
+                <div class="category-image"></div>
+                <div class="category-name">Jackets</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="section reveal" id="collection">
+        <span class="section-subtitle">Proven Favorites</span>
+        <h2 class="section-title">Trusted by thousands. These pieces define versatility — perfect for workdays or weekends.</h2>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Jacket</div>
+                <div class="product-name">Relaxed Linen Jacket</div>
+                <div class="product-price">$139.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Tee</div>
+                <div class="product-name">Basic Regular Fit Tee</div>
+                <div class="product-price">$49.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Pants</div>
+                <div class="product-name">Baggy Denim Trousers</div>
+                <div class="product-price">$119.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Shorts</div>
+                <div class="product-name">Khakis Shorts</div>
+                <div class="product-price">$79.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Polo</div>
+                <div class="product-name">Classic Polo Shirt</div>
+                <div class="product-price">$89.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Shirt</div>
+                <div class="product-name">Oxford Button Shirt</div>
+                <div class="product-price">$99.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Jacket</div>
+                <div class="product-name">Premium Wool Coat</div>
+                <div class="product-price">$249.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Tee</div>
+                <div class="product-name">Premium Cotton Tee</div>
+                <div class="product-price">$59.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Pants</div>
+                <div class="product-name">Classic Chinos</div>
+                <div class="product-price">$109.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Shirt</div>
+                <div class="product-name">Linen Casual Shirt</div>
+                <div class="product-price">$94.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Jacket</div>
+                <div class="product-name">Denim Jacket</div>
+                <div class="product-price">$129.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-category">Polo</div>
+                <div class="product-name">Slim Fit Polo</div>
+                <div class="product-price">$84.00</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-title">Free shipping on orders over $75</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-title">14-day hassle-free returns</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-title">30-day product warranty</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-title">Customer support 24/7</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="#">Collection</a>
+                <a href="#">Product</a>
+                <a href="#">About</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Info</h3>
+                <a href="#">News</a>
+                <a href="#">Contact</a>
+                <a href="#">Support</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Social</h3>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Returns</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 VØRN. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Added to cart!');
+            });
+        });
+    </script>
+
+</body>
+</html>
